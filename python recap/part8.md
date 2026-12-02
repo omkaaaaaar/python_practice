@@ -65,3 +65,61 @@ get_users(db)
      ↓
 response
 ```
+
+## 8.3 Why is this useful?
+
+Imagine 20 endpoints need a database
+Without dependency injection:
+
+```
+@app.get(...)
+def endpoint():
+    db = create_db()
+    ...
+
+@app.post(...)
+def endpoint():
+    db = create_db()
+    ...
+
+@app.patch(...)
+def endpoint():
+    db = create_db()
+    ...
+```
+
+Lots of repetition
+With dependency injection:
+
+```
+def get_db():
+    ...
+
+@app.get(...)
+def endpoint(db = Depends(get_db)):
+    ...
+
+@app.post(...)
+def endpoint(db = Depends(get_db)):
+    ...
+
+@app.patch(...)
+def endpoint(db = Depends(get_db))
+    ...
+```
+
+The dependency logic is centralized
+
+## 8.4 Dependency Injection Isn't Just Databses
+
+This is important
+Dependencies can provid:
+**Database session**
+_db = Depends(get_db)_
+**Current authenticated user**
+_user = Depends(get_current_user)_
+**Permssions**
+_user = Depends(require_status)_
+**Configuration**
+_settings = Depends(get_settings)_
+**Common query parameters2**
