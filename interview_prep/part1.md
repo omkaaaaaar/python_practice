@@ -275,3 +275,224 @@ print(status)
 "Comprehensions allow us to create lists, dictionaries or sets in a concise way using an expression and optionally a condition. They often make code cleaner and more readable than traditional loops, especially for filtering and transforming data."
 
 ## 7. Lambda, map, filter, zip and enumerate
+
+These are common Python functional programming utilities
+
+**Lambda - Small anonymous function**
+_square = lambda x: x _ x\*
+_print(square[5]) # 25_
+
+**Map - Apply a function to every element**
+_amounts = [1000, 2000, 3000]_
+_updated = list(map(lambda x: x _ 1.18, amounts))\*
+_print(updated)_
+Here we're adding 18% GST
+
+**Filter - Select elements based on a condition**
+_amounts = [1000, 2000, 3000, 500]_
+_large = list(filter(lambda x: x > 1000, amounts))_
+_print(large)_
+_# [2000, 3000]_
+
+**Zip - Combine multiple iterables**
+_invoic_ids = [101, 102, 103]_
+_amounts = [5000, 7000, 3000]_
+_result = list(zip(invoice_ids, amounts))_
+_print(result)_
+_# [(101, 5000), (102, 7000), (103, 3000)]_
+
+**Enumerate - Get index and value together**
+_invoices = ["INV101", "INV102", "INV103"]_
+_for index, invoice in enumerate(invoices):_
+----_print(index, invoice)_
+
+"Lambda creates small anonymous functions. Map applies a function to every item, filter selects items based on a condition, zip combines multiple iterables element-wise, and enumerate provides both an index and value while iterating. These are useful for concise data processing."
+
+## 8. Decorators
+
+A decorator is a function that adds extra functionality to another function without modifying its original code
+
+Imagine you have an invoice-processing function. Before processing an invoice, you want to log that the function was called
+
+```
+def my_decorator(func):
+
+    def wrapper():
+        print("Processing started")
+
+        func()
+
+        print("Processing completed")
+
+    return wrapper
+
+
+@my_decorator
+def process_invoice():
+    print("Invoice processed")
+
+process_invoice()
+```
+
+# Output
+
+Processing started
+Invoice processed
+Processing completed
+
+The _@my_decorator_ syntax is equivalent to:
+_process_invoice = my_decorator(process_invoice)_
+
+Common built-in decorators:
+
+- @staticmethod
+- @classmethod
+- @property
+
+"A decorator is a function that wraps another function to add functionality without changing its original implementation. It is commonly used for logging, authentication, timing and access control. Python uses the @ syntax to apply decorators."
+
+## 9. Iterators vs generators
+
+First, understand iteration.
+
+An iterator is an object that allows you to access elements one at a time using next().
+
+```
+invoices = [101, 102, 103]
+
+iterator = iter(invoices)
+
+print(next(iterator))  # 101
+print(next(iterator))  # 102
+print(next(iterator))  # 103
+```
+
+Once elements are exhausted, calling _next()_ raises _StopIteration_
+
+**What is a generator?**
+A generator is a convenient way to create an iterator using the _yield_ keyword
+
+```
+def invoice_generator():
+    yield 101
+    yield 102
+    yield 103
+
+for invoice in invoice_generator():
+    print(invoice)
+
+#o/p
+101
+102
+103
+```
+
+Why use generators?
+
+Imagine processing 1 million invoice records.
+
+Instead of loading all records into memory at once, a generator can produce one record at a time.
+Iterator | Generator
+Uses iterator protocol | Implements iterator protocol
+Uses **iter**() and **next**() | Commonly created using yield
+Can be implemented manually | Easier to write
+May be custom-built | Produces values lazily
+
+"An iterator is an object that allows sequential access to elements using next(). A generator is a simpler way to create an iterator using yield. Generators are memory-efficient because they generate values on demand rather than storing the entire result in memory."
+
+## 10. Exception Handling
+
+In business automation, errors are inevitable
+
+For ex:
+
+- An invoice CSV file is missing
+- An API is unavailable
+- A payment amount contains invalid data
+- A database connection fails
+
+Python provides _try, except, else, and finally_
+
+```
+try:
+    amount = int(input("Enter invoice amount: "))
+
+    result = 10000 / amount
+
+except ValueError:
+    print("Please enter a vaild number")
+
+except ZeroDivisionError:
+    print("Amount cannot be zero")
+
+else:
+    print("Calculation: ", result)
+
+finally:
+    print("Process completed")
+```
+
+Understand each block:
+Block | Purpose
+_try_ | Code that might cause an exception
+_except_ | Handles an exception
+_else_ | Executes if no exception occurred
+_finally_ | Executes whether an exception occurred or not
+
+"Exception handling allows us to handle runtime errors without abruptly terminating the program. I use try and except to catch expected errors, else for successful execution, and finally for cleanup operations. I also prefer catching specific exceptions instead of using a generic except block."
+
+## 11. Context managers - _with_
+
+A context manager handles resource setup and cleanup automatically
+
+For ex, when opening a file:
+
+```
+with open("invoices.txt", "r") as file:
+    data = file.read()
+
+print(data)
+```
+
+Why use _with_?
+without it:
+
+```
+file = open("invoice.txt", "r")
+
+try:
+    data = file.read()
+finally:
+    file.close()
+```
+
+The _with()_ statement automatically closes the file when the block exits, even if an exception occurs
+
+Other examples:
+
+- Database connections and transactions.
+- File handling.
+- Locks in multithreading.
+
+"A context manager manages resources and ensures that cleanup happens automatically. The with statement is commonly used for files and database-related operations. It prevents resource leaks, such as forgetting to close an opened file."
+
+## 12. if **name** == "**main**"
+
+This is used to control whether a block of code executes when a Python file is run directly or improted.
+
+Ex:
+
+```
+def process_invoices():
+    print("Processing invoices")
+
+if __name__ == "__main__"
+    process_invoices()
+```
+
+Consider two files:
+**invoice.py**
+
+```
+
+```
