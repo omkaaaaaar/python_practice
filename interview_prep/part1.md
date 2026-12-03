@@ -494,5 +494,114 @@ Consider two files:
 **invoice.py**
 
 ```
+def process_invoice():
+    print("Invoice processed")
+
+
+if __name__ == "__main__":
+    process_invoice()
+```
+
+**main.py**
+_import invoice_
+
+When main.py imports invoice, the function is defined but the main block does not execute.
+
+Why is this useful?
+It allows us to reuse functions from one Python file in another without accidentally running the original script.
+
+"**name** is a special Python variable. When a file runs directly, its value is **main**. When imported as a module, its value is the module name. This condition ensures that certain code executes only when the file is run directly."
+
+## 14 Virtual environments, pip and requirements.txt
+
+Imagine you have two Python projects:
+
+- Project A requires Django 4.
+- Project B requires Django 5.
+  Installing both globally can cause dependency conflicts.
+
+A virtual environment gives each project an isolated Python environment.
+
+For your Mac, these are the commands worth remembering:
 
 ```
+# Create virtual environment
+python3 -m venv venv
+
+# Activate it
+source venv/bin/activate
+
+# Install packages
+pip install pandas fastapi django
+
+# Save dependencies
+pip freeze > requirements.txt
+
+# Install dependencies on another machine
+pip install -r requirements.txt
+
+# Deactivate
+deactivate
+```
+
+What is pip?
+
+pip is Python's package installer. It installs and manages external Python packages.
+
+What is requirements.txt?
+
+It contains the dependencies required by a project, often with their versions.
+
+Example:
+pandas==2.2.3
+fastapi==0.115.0
+django==5.1.0
+
+"A virtual environment isolates project dependencies, preventing conflicts between different projects. Pip is used to install packages, and requirements.txt records dependencies so another developer can recreate the environment. I use Python's venv module for environment management."
+
+## Questions:
+
+Questions 1–6: Fundamentals
+Q1. What are the main built-in data structures in Python?
+
+Answer: Lists, tuples, sets and dictionaries. Lists and tuples are ordered collections, sets store unique values, and dictionaries store key-value pairs.
+
+Q2. What is the difference between a list and a tuple?
+
+Answer: Lists are mutable, whereas tuples are immutable. Lists are suitable for collections that change, while tuples are useful for fixed collections.
+
+Q3. What is the difference between is and ==?
+
+Answer: == compares values; is compares object identity.
+
+Q4. What is the difference between shallow and deep copy?
+
+Answer: Shallow copy copies the outer object but shares nested references. Deep copy recursively copies nested objects.
+
+Q5. What are \*args and \*\*kwargs?
+
+Answer: \*args collects variable positional arguments into a tuple, while \*\*kwargs collects keyword arguments into a dictionary.
+
+Q6. What is a list comprehension?
+
+Answer: A concise way to create a list using an expression and an optional condition.
+Questions 7–12: Intermediate
+Q7. What is a decorator?
+
+Answer: A function that wraps another function to add functionality without modifying its original implementation.
+
+Q8. What is the difference between a generator and a normal function?
+
+Answer: A normal function generally returns a result using return. A generator uses yield to produce values one at a time.
+
+Q9. What is the difference between map() and filter()?
+
+Answer: map() transforms each element, whereas filter() selects elements satisfying a condition.
+
+Q10. What is the purpose of finally?
+
+Answer: It executes when the try/except structure exits, generally for cleanup operations.
+
+Q11. Why do we use virtual environments?
+
+Answer: To isolate dependencies and avoid package version conflicts between projects.
